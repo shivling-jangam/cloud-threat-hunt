@@ -1,0 +1,193 @@
+[
+  {
+    "id": "H1",
+    "name": "Logging tampered with",
+    "hypothesis": "An attacker tried to hide their activity by stopping, deleting or changing CloudTrail logging.",
+    "technique": "T1562.008",
+    "technique_name": "Impair Defenses: Disable or Modify Cloud Logs",
+    "logic": "eventName is StopLogging, DeleteTrail, UpdateTrail or PutEventSelectors",
+    "hit_count": 8,
+    "first_seen": "2023-07-10 11:59:02 UTC",
+    "last_seen": "2023-07-10 12:08:04 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 8
+    },
+    "top_source_ips": {
+      "192.168.10.x": 8
+    },
+    "top_event_names": {
+      "DeleteTrail": 3,
+      "StopLogging": 3,
+      "PutEventSelectors": 2
+    }
+  },
+  {
+    "id": "H2",
+    "name": "New credentials or accounts created",
+    "hypothesis": "An attacker created access keys, passwords or users to keep access to the account.",
+    "technique": "T1098.001 / T1136.003",
+    "technique_name": "Additional Cloud Credentials / Create Cloud Account",
+    "logic": "eventName is CreateAccessKey, CreateLoginProfile, UpdateLoginProfile or CreateUser",
+    "hit_count": 8,
+    "first_seen": "2023-07-10 12:23:05 UTC",
+    "last_seen": "2023-07-10 12:25:04 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 8
+    },
+    "top_source_ips": {
+      "192.168.10.x": 8
+    },
+    "top_event_names": {
+      "CreateUser": 4,
+      "CreateLoginProfile": 2,
+      "CreateAccessKey": 2
+    }
+  },
+  {
+    "id": "H3",
+    "name": "Permissions increased",
+    "hypothesis": "An attacker attached or changed policies, or added a user to a group, to gain more privileges.",
+    "technique": "T1098.003",
+    "technique_name": "Account Manipulation: Additional Cloud Roles",
+    "logic": "eventName is an Attach/Put policy call, CreatePolicyVersion, SetDefaultPolicyVersion or AddUserToGroup",
+    "hit_count": 12,
+    "first_seen": "2023-07-10 11:54:39 UTC",
+    "last_seen": "2023-07-10 12:24:49 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 12
+    },
+    "top_source_ips": {
+      "192.168.10.x": 12
+    },
+    "top_event_names": {
+      "AttachRolePolicy": 6,
+      "PutRolePolicy": 5,
+      "AttachUserPolicy": 1
+    }
+  },
+  {
+    "id": "H4",
+    "name": "Secrets read",
+    "hypothesis": "An attacker read secrets or parameters from the cloud secret stores.",
+    "technique": "T1555.006",
+    "technique_name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+    "logic": "eventName is GetSecretValue, GetParameter, GetParameters or GetParametersByPath",
+    "hit_count": 147,
+    "first_seen": "2023-07-10 11:57:50 UTC",
+    "last_seen": "2023-07-10 12:08:04 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 147
+    },
+    "top_source_ips": {
+      "192.168.10.x": 147
+    },
+    "top_event_names": {
+      "GetParameter": 82,
+      "GetSecretValue": 60,
+      "GetParameters": 5
+    }
+  },
+  {
+    "id": "H5",
+    "name": "Discovery burst",
+    "hypothesis": "An attacker listed many different resources in a short time to map the environment.",
+    "technique": "T1580",
+    "technique_name": "Cloud Infrastructure Discovery",
+    "logic": "one identity makes List/Describe/Get calls of many different names inside 10 minutes (threshold set at run time)",
+    "hit_count": 1948,
+    "first_seen": "2023-07-10 11:42:18 UTC",
+    "last_seen": "2023-07-10 12:29:48 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 1866,
+      "arn:aws:iam::************:user/benjamin": 82
+    },
+    "top_source_ips": {
+      "192.168.10.x": 1577,
+      "10.8.8.x": 273,
+      "10.248.16.x": 76,
+      "health.amazonaws.com": 14,
+      "AWS Internal": 6
+    },
+    "top_event_names": {
+      "DescribeRouteTables": 163,
+      "GetUser": 130,
+      "DescribeParameters": 122,
+      "ListTagsForResource": 88,
+      "GetParameter": 82
+    }
+  },
+  {
+    "id": "H6",
+    "name": "Offensive-tool user agent",
+    "hypothesis": "API calls were made by a known attack or scanning tool rather than a person or normal application.",
+    "technique": "T1078.004",
+    "technique_name": "Valid Accounts: Cloud Accounts (supporting indicator)",
+    "logic": "userAgent contains pacu, stratus-red-team, kali, nmap, cloudfox or similar tool names",
+    "hit_count": 214,
+    "first_seen": "2023-07-10 11:54:33 UTC",
+    "last_seen": "2023-07-10 12:28:24 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 166,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-ec2-get-password-data-role/aws-go-sdk-1688990082523310002": 29,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-get-usr-data-role/aws-go-sdk-1688990565286187801": 15,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-leave-org-role/aws-go-sdk-1688990515440126480": 1,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-ec2lui-role-pcccexdthk/aws-go-sdk-1688990797103471741": 1
+    },
+    "top_source_ips": {
+      "192.168.10.x": 214
+    },
+    "top_event_names": {
+      "DescribeAccountAttributes": 34,
+      "GetPasswordData": 29,
+      "DescribeInstanceInformation": 27,
+      "AssumeRole": 23,
+      "GetSecretValue": 20
+    }
+  },
+  {
+    "id": "H7",
+    "name": "Compute created",
+    "hypothesis": "An attacker launched instances or created key pairs, for example to run their own tools or mine crypto.",
+    "technique": "T1578.002",
+    "technique_name": "Modify Cloud Compute Infrastructure: Create Cloud Instance",
+    "logic": "eventName is RunInstances, CreateKeyPair or ImportKeyPair",
+    "hit_count": 8,
+    "first_seen": "2023-07-10 11:55:16 UTC",
+    "last_seen": "2023-07-10 12:09:31 UTC",
+    "top_identities": {
+      "arn:aws:iam::************:user/bert-jan": 6,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-ec2lui-role-pcccexdthk/aws-go-sdk-1688990797103471741": 1,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-ec2lui-role-wuzemnoeqa/aws-go-sdk-1688990966084647983": 1
+    },
+    "top_source_ips": {
+      "192.168.10.x": 8
+    },
+    "top_event_names": {
+      "RunInstances": 8
+    }
+  },
+  {
+    "id": "H8",
+    "name": "Permission probing (access denied burst)",
+    "hypothesis": "An attacker tried many actions they were not allowed to do, testing what their stolen identity can access.",
+    "technique": "T1580",
+    "technique_name": "Cloud Infrastructure Discovery (supporting indicator)",
+    "logic": "one identity gets many AccessDenied/Unauthorized errors inside 10 minutes (threshold set at run time)",
+    "hit_count": 54,
+    "first_seen": "2023-07-10 11:54:47 UTC",
+    "last_seen": "2023-07-10 12:09:27 UTC",
+    "top_identities": {
+      "arn:aws:sts::************:assumed-role/stratus-red-team-ec2-get-password-data-role/aws-go-sdk-1688990082523310002": 29,
+      "arn:aws:sts::************:assumed-role/stratus-red-team-get-usr-data-role/aws-go-sdk-1688990565286187801": 15,
+      "arn:aws:iam::************:user/bert-jan": 10
+    },
+    "top_source_ips": {
+      "192.168.10.x": 54
+    },
+    "top_event_names": {
+      "GetPasswordData": 29,
+      "DescribeInstanceAttribute": 15,
+      "AssumeRole": 10
+    }
+  }
+]

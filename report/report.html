@@ -1,0 +1,262 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Report</title><style>
+body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 800px; margin: 40px auto; line-height: 1.5; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 6px; }
+h2 { margin-top: 28px; color: #1a3a6b; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; font-size: 14px; word-break: break-word; }
+th { background: #eee; }
+blockquote { border-left: 4px solid #c00; margin: 12px 0; padding: 4px 12px; background: #fff3f3; }
+</style></head><body><h1>Cloud Threat Hunt: AWS CloudTrail</h1>
+<h2>1. Summary</h2>
+<p>2900 CloudTrail events from 2023-07-10 11:42:18 UTC to 2023-07-10 12:37:50 UTC were hunted with 8 hypotheses. 8 hunts returned hits. 2</p>
+<h2>2. Scope and data</h2>
+<ul>
+<li>Data source: Invictus IR Sigma-AWS CloudTrail dataset (MIT license)</li>
+<li>Files read: 55 | Events: 2900 | Identities: 16 | Source IPs: 16</li>
+<li>Time range: 2023-07-10 11:42:18 UTC to 2023-07-10 12:37:50 UTC</li>
+<li>Analyst: SHIVLING JANGAM | Report date: 2026-12-17</li>
+<li>Privacy: account IDs and access key IDs are hidden, and the last octet of IPv4 addresses is replaced with x.</li>
+</ul>
+<h2>3. Method</h2>
+<p>Each hunt starts with a hypothesis about attacker behaviour, is translated into a query on CloudTrail fields (event name, identity, source IP, user agent, error code), and is mapped to MITRE ATT&amp;CK. Hits are leads that the analyst reviews.</p>
+<h2>4. Hunt results</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hunt</th>
+<th>ATT&amp;CK</th>
+<th>Hits</th>
+<th>Analyst verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Logging tampered with</td>
+<td>T1562.008</td>
+<td>8</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>New credentials or accounts created</td>
+<td>T1098.001 / T1136.003</td>
+<td>8</td>
+<td>Needs review</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Permissions increased</td>
+<td>T1098.003</td>
+<td>12</td>
+<td>Needs review</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>Secrets read</td>
+<td>T1555.006</td>
+<td>147</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>Discovery burst</td>
+<td>T1580</td>
+<td>1948</td>
+<td>Needs review</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>Offensive-tool user agent</td>
+<td>T1078.004</td>
+<td>214</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>Compute created</td>
+<td>T1578.002</td>
+<td>8</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>Permission probing (access denied burst)</td>
+<td>T1580</td>
+<td>54</td>
+<td>Needs review</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Findings by hunt</h2>
+<h3>H1: Logging tampered with</h3>
+<ul>
+<li>Hypothesis: An attacker tried to hide their activity by stopping, deleting or changing CloudTrail logging.</li>
+<li>Logic: eventName is StopLogging, DeleteTrail, UpdateTrail or PutEventSelectors</li>
+<li>ATT&amp;CK: T1562.008 (Impair Defenses: Disable or Modify Cloud Logs)</li>
+<li>Hits: 8 (first 2023-07-10 11:59:02 UTC, last 2023-07-10 12:08:04 UTC)</li>
+<li>Top identities: arn:aws:iam::************:user/bert-jan (8)</li>
+<li>Top source IPs: 192.168.10.x (8)</li>
+<li>Verdict: Confirmed</li>
+<li>Analyst notes: 2</li>
+</ul>
+<h3>H2: New credentials or accounts created</h3>
+<ul>
+<li>Hypothesis: An attacker created access keys, passwords or users to keep access to the account.</li>
+<li>Logic: eventName is CreateAccessKey, CreateLoginProfile, UpdateLoginProfile or CreateUser</li>
+<li>ATT&amp;CK: T1098.001 / T1136.003 (Additional Cloud Credentials / Create Cloud Account)</li>
+<li>Hits: 8 (first 2023-07-10 12:23:05 UTC, last 2023-07-10 12:25:04 UTC)</li>
+<li>Top identities: arn:aws:iam::************:user/bert-jan (8)</li>
+<li>Top source IPs: 192.168.10.x (8)</li>
+<li>Verdict: Needs review</li>
+<li>Analyst notes: 2</li>
+</ul>
+<h3>H3: Permissions increased</h3>
+<ul>
+<li>Hypothesis: An attacker attached or changed policies, or added a user to a group, to gain more privileges.</li>
+<li>Logic: eventName is an Attach/Put policy call, CreatePolicyVersion, SetDefaultPolicyVersion or AddUserToGroup</li>
+<li>ATT&amp;CK: T1098.003 (Account Manipulation: Additional Cloud Roles)</li>
+<li>Hits: 12 (first 2023-07-10 11:54:39 UTC, last 2023-07-10 12:24:49 UTC)</li>
+<li>Top identities: arn:aws:iam::************:user/bert-jan (12)</li>
+<li>Top source IPs: 192.168.10.x (12)</li>
+<li>Verdict: Needs review</li>
+<li>Analyst notes: 4</li>
+</ul>
+<h3>H4: Secrets read</h3>
+<ul>
+<li>Hypothesis: An attacker read secrets or parameters from the cloud secret stores.</li>
+<li>Logic: eventName is GetSecretValue, GetParameter, GetParameters or GetParametersByPath</li>
+<li>ATT&amp;CK: T1555.006 (Credentials from Password Stores: Cloud Secrets Management Stores)</li>
+<li>Hits: 147 (first 2023-07-10 11:57:50 UTC, last 2023-07-10 12:08:04 UTC)</li>
+<li>Top identities: arn:aws:iam::************:user/bert-jan (147)</li>
+<li>Top source IPs: 192.168.10.x (147)</li>
+<li>Verdict: Confirmed</li>
+<li>Analyst notes: 0</li>
+</ul>
+<h3>H5: Discovery burst</h3>
+<ul>
+<li>Hypothesis: An attacker listed many different resources in a short time to map the environment.</li>
+<li>Logic: one identity makes List/Describe/Get calls of many different names inside 10 minutes (threshold set at run time)</li>
+<li>ATT&amp;CK: T1580 (Cloud Infrastructure Discovery)</li>
+<li>Hits: 1948 (first 2023-07-10 11:42:18 UTC, last 2023-07-10 12:29:48 UTC)</li>
+<li>Top identities: arn:aws:iam::<strong><strong><strong><strong><strong><strong>:user/bert-jan (1866), arn:aws:iam::</strong></strong></strong></strong></strong></strong>:user/benjamin (82)</li>
+<li>Top source IPs: 192.168.10.x (1577), 10.8.8.x (273), 10.248.16.x (76), health.amazonaws.com (14), AWS Internal (6)</li>
+<li>Verdict: Needs review</li>
+<li>Analyst notes: 0</li>
+</ul>
+<h3>H6: Offensive-tool user agent</h3>
+<ul>
+<li>Hypothesis: API calls were made by a known attack or scanning tool rather than a person or normal application.</li>
+<li>Logic: userAgent contains pacu, stratus-red-team, kali, nmap, cloudfox or similar tool names</li>
+<li>ATT&amp;CK: T1078.004 (Valid Accounts: Cloud Accounts (supporting indicator))</li>
+<li>Hits: 214 (first 2023-07-10 11:54:33 UTC, last 2023-07-10 12:28:24 UTC)</li>
+<li>Top identities: arn:aws:iam::<strong><strong><strong><strong><strong><strong>:user/bert-jan (166), arn:aws:sts::</strong></strong></strong></strong></strong></strong>:assumed-role/stratus-red-team-ec2-get-password-data-role/aws-go-sdk-1688990082523310002 (29), arn:aws:sts::<strong><strong><strong><strong><strong><strong>:assumed-role/stratus-red-team-get-usr-data-role/aws-go-sdk-1688990565286187801 (15), arn:aws:sts::</strong></strong></strong></strong></strong></strong>:assumed-role/stratus-red-team-leave-org-role/aws-go-sdk-1688990515440126480 (1), arn:aws:sts::************:assumed-role/stratus-red-team-ec2lui-role-pcccexdthk/aws-go-sdk-1688990797103471741 (1)</li>
+<li>Top source IPs: 192.168.10.x (214)</li>
+<li>Verdict: Confirmed</li>
+<li>Analyst notes: 2</li>
+</ul>
+<h3>H7: Compute created</h3>
+<ul>
+<li>Hypothesis: An attacker launched instances or created key pairs, for example to run their own tools or mine crypto.</li>
+<li>Logic: eventName is RunInstances, CreateKeyPair or ImportKeyPair</li>
+<li>ATT&amp;CK: T1578.002 (Modify Cloud Compute Infrastructure: Create Cloud Instance)</li>
+<li>Hits: 8 (first 2023-07-10 11:55:16 UTC, last 2023-07-10 12:09:31 UTC)</li>
+<li>Top identities: arn:aws:iam::<strong><strong><strong><strong><strong><strong>:user/bert-jan (6), arn:aws:sts::</strong></strong></strong></strong></strong></strong>:assumed-role/stratus-red-team-ec2lui-role-pcccexdthk/aws-go-sdk-1688990797103471741 (1), arn:aws:sts::************:assumed-role/stratus-red-team-ec2lui-role-wuzemnoeqa/aws-go-sdk-1688990966084647983 (1)</li>
+<li>Top source IPs: 192.168.10.x (8)</li>
+<li>Verdict: Confirmed</li>
+<li>Analyst notes: 2</li>
+</ul>
+<h3>H8: Permission probing (access denied burst)</h3>
+<ul>
+<li>Hypothesis: An attacker tried many actions they were not allowed to do, testing what their stolen identity can access.</li>
+<li>Logic: one identity gets many AccessDenied/Unauthorized errors inside 10 minutes (threshold set at run time)</li>
+<li>ATT&amp;CK: T1580 (Cloud Infrastructure Discovery (supporting indicator))</li>
+<li>Hits: 54 (first 2023-07-10 11:54:47 UTC, last 2023-07-10 12:09:27 UTC)</li>
+<li>Top identities: arn:aws:sts::<strong><strong><strong><strong><strong><strong>:assumed-role/stratus-red-team-ec2-get-password-data-role/aws-go-sdk-1688990082523310002 (29), arn:aws:sts::</strong></strong></strong></strong></strong></strong>:assumed-role/stratus-red-team-get-usr-data-role/aws-go-sdk-1688990565286187801 (15), arn:aws:iam::************:user/bert-jan (10)</li>
+<li>Top source IPs: 192.168.10.x (54)</li>
+<li>Verdict: Needs review</li>
+<li>Analyst notes: 2</li>
+</ul>
+<h2>6. ATT&amp;CK coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Name</th>
+<th>Hunt</th>
+<th>Hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1562.008</td>
+<td>Impair Defenses: Disable or Modify Cloud Logs</td>
+<td>H1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>T1098.001 / T1136.003</td>
+<td>Additional Cloud Credentials / Create Cloud Account</td>
+<td>H2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>T1098.003</td>
+<td>Account Manipulation: Additional Cloud Roles</td>
+<td>H3</td>
+<td>12</td>
+</tr>
+<tr>
+<td>T1555.006</td>
+<td>Credentials from Password Stores: Cloud Secrets Management Stores</td>
+<td>H4</td>
+<td>147</td>
+</tr>
+<tr>
+<td>T1580</td>
+<td>Cloud Infrastructure Discovery</td>
+<td>H5</td>
+<td>1948</td>
+</tr>
+<tr>
+<td>T1078.004</td>
+<td>Valid Accounts: Cloud Accounts (supporting indicator)</td>
+<td>H6</td>
+<td>214</td>
+</tr>
+<tr>
+<td>T1578.002</td>
+<td>Modify Cloud Compute Infrastructure: Create Cloud Instance</td>
+<td>H7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>T1580</td>
+<td>Cloud Infrastructure Discovery (supporting indicator)</td>
+<td>H8</td>
+<td>54</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Recommendations</h2>
+<ul>
+<li>Alert immediately on StopLogging, DeleteTrail, UpdateTrail and PutEventSelectors</li>
+<li>Alert on CreateAccessKey, CreateUser and policy attachments, especially outside change windows</li>
+<li>Prefer short-lived credentials and require MFA for sensitive IAM actions</li>
+<li>Alert on discovery bursts and repeated AccessDenied errors from one identity</li>
+<li>Store logs in a separate, write-protected location with log file validation enabled</li>
+<li>Apply least privilege so one stolen identity cannot read secrets or launch compute</li>
+</ul>
+<h2>8. Limitations</h2>
+<ul>
+<li>Hits are leads, not confirmed incidents. Thresholds are starting points and need tuning on real data</li>
+<li>Only CloudTrail management events were hunted. Data events (such as S3 object reads) are not included</li>
+<li>Public attack datasets contain simulated attacks, so hits are expected and false-positive rates are not representative of a real environment</li>
+</ul>
+<h2>9. Lessons learned</h2>
+<ul>
+<li>A hunt is hypothesis, data, query, result and decision, in that order</li>
+<li>Several weak signals on the same identity (discovery, denied calls, tool user agent) together are stronger than any one alone</li>
+<li>Masking identifiers before publishing keeps a portfolio project safe</li>
+</ul></body></html>

@@ -1,0 +1,62 @@
+{
+  "data_source": "Invictus IR Sigma-AWS CloudTrail dataset (MIT license)",
+  "generated_at": "2026-12-17 14:27 UTC",
+  "files_read": 55,
+  "total_events": 2900,
+  "first_event": "2023-07-10 11:42:18 UTC",
+  "last_event": "2023-07-10 12:37:50 UTC",
+  "distinct_identities": 16,
+  "distinct_source_ips": 16,
+  "top_event_names": {
+    "Decrypt": 178,
+    "DescribeRouteTables": 163,
+    "GetUser": 130,
+    "DescribeParameters": 122,
+    "ListTagsForResource": 88,
+    "GetParameter": 82,
+    "DeleteParameter": 78,
+    "PutParameter": 67,
+    "GetSecretValue": 60,
+    "DescribeNatGateways": 54
+  },
+  "top_identities": {
+    "arn:aws:iam::************:user/bert-jan": 2641,
+    "arn:aws:iam::************:user/benjamin": 105,
+    "unknown": 42,
+    "AWSService": 34,
+    "arn:aws:sts::************:assumed-role/stratus-red-team-ec2-get-password-data-role/aws-go-sdk-1688990082523310002": 29,
+    "arn:aws:sts::************:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-0dbc91f429e48eeed": 15,
+    "arn:aws:sts::************:assumed-role/stratus-red-team-get-usr-data-role/aws-go-sdk-1688990565286187801": 15,
+    "arn:aws:sts::************:assumed-role/stratus-red-team-ec2-enumerate-role/i-05c30218156bcc246": 8,
+    "arn:aws:sts::************:assumed-role/AWSServiceRoleForRDS/SLRManagement": 4,
+    "arn:aws:sts::************:assumed-role/AWSServiceRoleForAmazonInspector2/MandoService2842426183934887787": 1
+  },
+  "top_user_agents": {
+    "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk": 1484,
+    "AWS Internal": 418,
+    "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk": 283,
+    "[APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sd": 120,
+    "secretsmanager.amazonaws.com": 116,
+    "[S3Console/0.4, aws-internal/3 aws-sdk-java/1.12.488 Linux/5.10.184-153.731.amzn2int.x86_64 OpenJDK_64-Bit_Server_VM/25.372-b08 java/1.8.0_372 vendor/Oracle_Cor": 35,
+    "stratus-red-team_39f95f43-cd2f-4beb-b69e-be60b6fe1f57": 34,
+    "[S3Console/0.4, aws-internal/3 aws-sdk-java/1.12.488 Linux/5.4.247-169.350.amzn2int.x86_64 OpenJDK_64-Bit_Server_VM/25.372-b08 java/1.8.0_372 vendor/Oracle_Corp": 33
+  },
+  "top_source_ips": {
+    "192.168.10.x": 2154,
+    "10.8.8.x": 281,
+    "AWS Internal": 170,
+    "secretsmanager.amazonaws.com": 116,
+    "10.248.16.x": 89,
+    "health.amazonaws.com": 25,
+    "rds.amazonaws.com": 14,
+    "3.225.16.x": 13
+  },
+  "events_per_day": {
+    "2023-07-10": 2900
+  },
+  "masking": {
+    "account_ids": true,
+    "access_key_ids": true,
+    "ipv4_last_octet": true
+  }
+}

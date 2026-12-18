@@ -1,0 +1,43 @@
+{
+  "case": {
+    "title": "Cloud Threat Hunt on public CloudTrail data",
+    "analyst": "SHIVLING JANGAM",
+    "date": "2026-12-17",
+    "data_source": "SYNTHETIC SAMPLE (made up for testing, not real findings)",
+    "overall_conclusion": "2"
+  },
+  "hunts": {
+    "H1": {
+      "verdict": "Confirmed",
+      "notes": "2"
+    },
+    "H2": {
+      "verdict": "Needs review",
+      "notes": "2"
+    },
+    "H3": {
+      "verdict": "Needs review",
+      "notes": "4"
+    },
+    "H4": {
+      "verdict": "Confirmed",
+      "notes": "0"
+    },
+    "H5": {
+      "verdict": "Needs review",
+      "notes": "0"
+    },
+    "H6": {
+      "verdict": "Confirmed",
+      "notes": "2"
+    },
+    "H7": {
+      "verdict": "Confirmed",
+      "notes": "2"
+    },
+    "H8": {
+      "verdict": "Needs review",
+      "notes": "2"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# never upload raw logs or big datasets
+data/
+cloud-lab/
+*.json.gz
+*.log
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.bak
